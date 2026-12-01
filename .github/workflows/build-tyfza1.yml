@@ -28,6 +28,11 @@ jobs:
             rsync subversion unzip util-linux wget which xz-utils zstd \
             zlib1g-dev file swig time bc pahole ccache curl ca-certificates
 
+      - name: Install Rust cross target
+        run: |
+          rustup show
+          rustup target add aarch64-unknown-linux-musl
+
       - name: Restore ccache
         uses: actions/cache@v4
         with:
